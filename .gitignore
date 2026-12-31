@@ -1,0 +1,16 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Model weights (download with scripts/download_model.py) and uploaded weights
+models/
+# Ultralytics label caches and run folders
+*.cache
+runs/
