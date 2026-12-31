@@ -2,7 +2,8 @@
 
 A web app that finds and locates objects such as equipment, vehicles and personnel in images or video from industrial
 sites, using the YOLO (You Only Look Once) object detection architecture. It is built with Python, Streamlit and
-Ultralytics YOLO, and runs on an ordinary laptop. After the first setup it works without internet.
+Ultralytics YOLO, and runs on an ordinary laptop. The pretrained model weights are included, so after installing
+the dependencies it works without internet.
 
 For step-by-step instructions on using the app, see [HOW_TO_USE.md](HOW_TO_USE.md).
 
@@ -38,14 +39,13 @@ uv installs the right Python version (3.12) by itself.
 # 1. Install the dependencies (needs internet, once)
 uv sync
 
-# 2. Download the pretrained YOLO26n weights into models/ (needs internet, about 5 MB, once)
-uv run python scripts/download_model.py
-
-# 3. Start the app
+# 2. Start the app
 uv run streamlit run app.py
 ```
 
-The app opens at **http://localhost:8501**. After steps 1 and 2, no internet connection is needed.
+The app opens at **http://localhost:8501**. After step 1, no internet connection is needed: the pretrained YOLO26n
+weights (`models/yolo26n.pt`, about 5 MB) are part of the repository. If the file is ever missing, run
+`uv run python scripts/download_model.py` once while online.
 
 ## Using your own trained model
 
@@ -68,11 +68,12 @@ detector/
   dataset.py              YOLO dataset review and label checks, drawing labelled boxes
   evaluate.py             Precision, recall and mAP on a labelled split
 scripts/
-  download_model.py       Downloads the pretrained YOLO26n weights for offline use
+  download_model.py       Re-downloads the pretrained YOLO26n weights if models/yolo26n.pt is missing
 samples/
   images/                 2 sample photos shipped with Ultralytics (bus.jpg, zidane.jpg)
   coco8/                  8 labelled COCO images (4 train, 4 val) with data.yaml, for the review and evaluation tabs
-models/                   Model weights (created by the download script; uploaded weights go to models/uploaded/)
+models/
+  yolo26n.pt              Pretrained YOLO26n weights (COCO, 80 classes); uploaded weights go to models/uploaded/
 pyproject.toml, uv.lock   Dependencies (managed by uv)
 ```
 

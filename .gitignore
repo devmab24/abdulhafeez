@@ -9,8 +9,8 @@ wheels/
 # Virtual environments
 .venv
 
-# Model weights (download with scripts/download_model.py) and uploaded weights
-models/
+# Weights uploaded through the app (the pretrained models/yolo26n.pt is committed)
+models/uploaded/
 # Ultralytics label caches and run folders
 *.cache
 runs/
