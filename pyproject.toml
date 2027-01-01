@@ -11,8 +11,20 @@ dependencies = [
     "pillow>=13.0.0",
     "streamlit>=1.69.0",
     "torch>=2.16.0",
+    "torchvision>=0.29.2",
     "ultralytics>=8.4.268",
 ]
 
 [tool.uv]
 package = false  # a Streamlit app, not an installable package
+
+# CPU-only PyTorch on every platform: Streamlit Community Cloud has no GPU, and the
+# default Linux wheels would pull several GB of NVIDIA CUDA libraries.
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu" }]
+torchvision = [{ index = "pytorch-cpu" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
