@@ -7,6 +7,13 @@ the dependencies it works without internet.
 
 For step-by-step instructions on using the app, see [HOW_TO_USE.md](HOW_TO_USE.md).
 
+## Presentation
+
+The final project presentation (12 slides, presented by Abdulhafeez Tanko Mai karfi) is in the parent repository:
+
+- [PDF](https://github.com/devmab24/3Logy-NDI-AI-ML-Crash/blob/main/presentations/YOLO_Industrial_Object_Detection_Final_Presentation.pdf)
+- [PowerPoint](https://github.com/devmab24/3Logy-NDI-AI-ML-Crash/blob/main/presentations/YOLO_Industrial_Object_Detection_Final_Presentation.pptx)
+
 ## What it does
 
 | Tab | What it does |
@@ -47,6 +54,15 @@ The app opens at **http://localhost:8501**. After step 1, no internet connection
 weights (`models/yolo26n.pt`, about 5 MB) are part of the repository. If the file is ever missing, run
 `uv run python scripts/download_model.py` once while online.
 
+PyTorch is installed as the CPU-only build on every platform (set in `pyproject.toml`). It is much smaller than
+the default build and needs no GPU; YOLO26n runs fast enough on a CPU.
+
+## Deploying on Streamlit Community Cloud
+
+The repository deploys as it is: choose `app.py` as the main file. Streamlit Community Cloud installs the Python
+dependencies from `uv.lock`, and the system libraries OpenCV needs (`libgl1`, `libglib2.0-0`) from
+`packages.txt`. Without `packages.txt`, the app stops at `import cv2` with an `ImportError`.
+
 ## Using your own trained model
 
 Train with Ultralytics on your YOLO-format dataset, for example:
@@ -75,6 +91,7 @@ samples/
 models/
   yolo26n.pt              Pretrained YOLO26n weights (COCO, 80 classes); uploaded weights go to models/uploaded/
 pyproject.toml, uv.lock   Dependencies (managed by uv)
+packages.txt              System libraries for Streamlit Community Cloud
 ```
 
 ## Sample data
